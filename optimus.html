@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Optimus Prime - Autobot Leader</title>
+    <link href="[fonts.googleapis.com](https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;700&display=swap)" rel="stylesheet">
+    <style>
+        /* ========== Base Styles ========== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #00d4ff;
+            --secondary-color: #ff3a3a;
+            --accent-color: #ffd700;
+            --dark-bg: #0a0a0f;
+            --dark-surface: #12121a;
+            --dark-card: #1a1a25;
+            --faction-color: #00d4ff; /* Autobot blue */
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: var(--dark-bg);
+            min-height: 100vh;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* ========== Animated Background ========== */
+        .character-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .energy-waves {
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            top: -50%;
+            left: -50%;
+            background: 
+                radial-gradient(ellipse at 30% 20%, rgba(0, 212, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 70% 80%, rgba(255, 58, 58, 0.08) 0%, transparent 50%);
+            animation: energyPulse 10s ease-in-out infinite;
+        }
+
+        @keyframes energyPulse {
+            0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.5; }
+            50% { transform: scale(1.1) rotate(5deg); opacity: 0.8; }
+        }
+
+        .circuit-lines {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0.05;
+            background-image: 
+                linear-gradient(0deg, var(--faction-color) 1px, transparent 1px),
+                linear-gradient(90deg, var(--faction-color) 1px, transparent 1px);
+            background-size: 100px 100px;
+        }
+
+        /* Spark particles */
+        .spark {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: var(--faction-color);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--faction-color);
+            animation: sparkFloat 8s infinite;
+        }
+
+        .spark:nth-child(1) { left: 10%; top: 20%; animation-delay: 0s; }
+        .spark:nth-child(2) { left: 25%; top: 60%; animation-delay: -1s; }
+        .spark:nth-child(3) { left: 50%; top: 30%; animation-delay: -2s; }
+        .spark:nth-child(4) { left: 75%; top: 70%; animation-delay: -3s; }
+        .spark:nth-child(5) { left: 90%; top: 40%; animation-delay: -4s; }
+
+        @keyframes sparkFloat {
+            0%, 100% { transform: translateY(0) scale(1); opacity: 0; }
+            10% { opacity: 1; }
+            50% { transform: translateY(-100px) scale(1.5); }
+            90% { opacity: 1; }
+            100% { transform: translateY(-200px) scale(0); opacity: 0; }
+        }
+
+        /* ========== Page Container ========== */
+        .page-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            animation: pageEnter 0.8s ease-out;
+        }
+
+        @keyframes pageEnter {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ========== Navigation ========== */
+        .nav-bar {
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 24px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            color: #fff;
+            text-decoration: none;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--faction-color);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+            transform: translateX(-5px);
+        }
+
+        .faction-indicator {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .faction-badge {
+            padding: 8px 20px;
+            background: rgba(0, 212, 255, 0.15);
+            border: 1px solid var(--faction-color);
+            border-radius: 25px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--faction-color);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            animation: badgeGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes badgeGlow {
+            0%, 100% { box-shadow: 0 0 5px rgba(0, 212, 255, 0.3); }
+            50% { box-shadow: 0 0 20px rgba(0, 212, 255, 0.6); }
+        }
+
+        /* ========== Main Content ========== */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* ========== Character Header ========== */
+        .character-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .character-image-container {
+            position: relative;
+            width: 280px;
+            height: 280px;
+            margin: 0 auto 30px;
+        }
+
+        .character-image-ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 3px solid var(--faction-color);
+            border-radius: 50%;
+            animation: ringRotate 20s linear infinite;
+        }
+
+        .character-image-ring::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background: var(--faction-color);
+            border-radius: 50%;
+            box-shadow: 0 0 15px var(--faction-color);
+        }
+
+        @keyframes ringRotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .character-image {
+            width: 240px;
+            height: 240px;
+            border-radius: 50%;
+            object-fit: cover;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border: 4px solid var(--dark-card);
+            box-shadow: 
+                0 0 30px rgba(0, 212, 255, 0.3),
+                inset 0 0 30px rgba(0, 0, 0, 0.5);
+            background: linear-gradient(135deg, #1a3a5c, #0d1f30);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 100px;
+        }
+
+        .character-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--faction-color), #fff, var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            margin-bottom: 10px;
+            animation: nameGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes nameGlow {
+            0%, 100% { filter: drop-shadow(0 0 10px rgba(0, 212, 255, 0.5)); }
+            50% { filter: drop-shadow(0 0 25px rgba(0, 212, 255, 0.8)); }
+        }
+
+        .character-title {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.6);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+        }
+
+        /* ========== Info Cards ========== */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            width: 100%;
+            margin-bottom: 40px;
+        }
+
+        .info-card {
+            background: linear-gradient(145deg, var(--dark-card), var(--dark-surface));
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 16px;
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .info-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--faction-color), transparent);
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--faction-color);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .info-card h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.9rem;
+            color: var(--faction-color);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-card h3::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--faction-color);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--faction-color);
+        }
+
+        .info-card p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        /* Abilities List */
+        .abilities-list {
+            list-style: none;
+        }
+
+        .abilities-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.05rem;
+            transition: all 0.3s ease;
+        }
+
+        .abilities-list li:last-child {
+            border-bottom: none;
+        }
+
+        .abilities-list li:hover {
+            padding-left: 10px;
+            color: var(--faction-color);
+        }
+
+        .ability-icon {
+            width: 36px;
+            height: 36px;
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid var(--faction-color);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--faction-color);
+            display: block;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.5);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* ========== Quote Section ========== */
+        .quote-section {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(255, 58, 58, 0.05));
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 16px;
+            padding: 40px;
+            text-align: center;
+            width: 100%;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .quote-section::before,
+        .quote-section::after {
+            content: '"';
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4rem;
+            color: var(--faction-color);
+            opacity: 0.3;
+            position: absolute;
+        }
+
+        .quote-section::before {
+            top: 10px;
+            left: 20px;
+        }
+
+        .quote-section::after {
+            bottom: -20px;
+            right: 20px;
+        }
+
+        .quote-text {
+            font-size: 1.5rem;
+            font-style: italic;
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.6;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* ========== Welcome Message ========== */
+        .welcome-message {
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid var(--faction-color);
+            border-radius: 12px;
+            padding: 25px 35px;
+            text-align: center;
+            animation: welcomePulse 2s ease-in-out infinite;
+        }
+
+        @keyframes welcomePulse {
+            0%, 100% { box-shadow: 0 0 10px rgba(0, 212, 255, 0.2); }
+            50% { box-shadow: 0 0 25px rgba(0, 212, 255, 0.4); }
+        }
+
+        .welcome-message p {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .welcome-message strong {
+            color: var(--faction-color);
+            font-weight: 700;
+        }
+
+        /* ========== Footer ========== */
+        .page-footer {
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: auto;
+        }
+
+        .page-footer p {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        /* ========== Responsive Design ========== */
+        @media (max-width: 768px) {
+            .nav-bar {
+                padding: 15px 20px;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .character-name {
+                font-size: 2rem;
+                letter-spacing: 2px;
+            }
+
+            .character-image-container {
+                width: 200px;
+                height: 200px;
+            }
+
+            .character-image {
+                width: 170px;
+                height: 170px;
+                font-size: 70px;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .quote-text {
+                font-size: 1.2rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .character-name {
+                font-size: 1.5rem;
+            }
+
+            .character-title {
+                font-size: 1rem;
+            }
+
+            .info-card {
+                padding: 20px;
+            }
+
+            .quote-section {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="character-background">
+        <div class="energy-waves"></div>
+        <div class="circuit-lines"></div>
+        <div class="spark"></div>
+        <div class="spark"></div>
+        <div class="spark"></div>
+        <div class="spark"></div>
+        <div class="spark"></div>
+    </div>
+
+    <div class="page-container">
+        <!-- Navigation -->
+        <nav class="nav-bar">
+            <a href="index.html" class="back-btn">
+                <span>←</span> Return to Portal
+            </a>
+            <div class="faction-indicator">
+                <span class="faction-badge">Autobot</span>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Character Header -->
+            <header class="character-header">
+                <div class="character-image-container">
+                    <div class="character-image-ring"></div>
+                    <div class="character-image">🤖</div>
+                </div>
+                <h1 class="character-name">Optimus Prime</h1>
+                <p class="character-title">Supreme Commander of the Autobots</p>
+            </header>
+
+            <!-- Info Cards Grid -->
+            <div class="info-grid">
+                <!-- Description Card -->
+                <article class="info-card">
+                    <h3>Profile</h3>
+                    <p>
+                        Optimus Prime is the noble leader of the Autobots, a faction of transforming robots 
+                        from the planet Cybertron. Known for his unwavering sense of justice and compassion, 
+                        he has led his forces across the cosmos in their eternal battle against the Decepticons. 
+                        His alternate mode is a powerful semi-truck, symbolizing his role as a protector and carrier 
+                        of hope for all sentient beings.
+                    </p>
+                </article>
+
+                <!-- Abilities Card -->
+                <article class="info-card">
+                    <h3>Special Abilities</h3>
+                    <ul class="abilities-list">
+                        <li>
+                            <span class="ability-icon">⚔️</span>
+                            Ion Blaster - High-energy ranged weapon
+                        </li>
+                        <li>
+                            <span class="ability-icon">🛡️</span>
+                            Energon Axe - Melee combat mastery
+                        </li>
+                        <li>
+                            <span class="ability-icon">💪</span>
+                            Matrix of Leadership - Source of wisdom and power
+                        </li>
+                        <li>
+                            <span class="ability-icon">🚛</span>
+                            Vehicle Mode - Peterbilt 379 semi-truck
+                        </li>
+                        <li>
+                            <span class="ability-icon">✨</span>
+                            Inspirational Leadership - Rallies allies to victory
+                        </li>
+                    </ul>
+                </article>
+
+                <!-- Stats Card -->
+                <article class="info-card">
+                    <h3>Combat Statistics</h3>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-value">10</span>
+                            <span class="stat-label">Strength</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">10</span>
+                            <span class="stat-label">Leadership</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">8</span>
+                            <span class="stat-label">Speed</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">10</span>
+                            <span class="stat-label">Courage</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Origin Card -->
+                <article class="info-card">
+                    <h3>Origin</h3>
+                    <p>
+                        Originally known as Orion Pax, a humble dock worker on Cybertron, he was chosen 
+                        by the Matrix of Leadership to become Optimus Prime after being mortally wounded. 
+                        Rebuilt and empowered, he rose to lead the Autobots through the Great War and beyond, 
+                        becoming a symbol of freedom and justice across the galaxy.
+                    </p>
+                </article>
+            </div>
+
+            <!-- Quote Section -->
+            <section class="quote-section">
+                <p class="quote-text">
+                    Freedom is the right of all sentient beings.
+                </p>
+            </section>
+
+            <!-- Welcome Message (displays recruit name if available) -->
+            <div class="welcome-message" id="welcomeMessage" style="display: none;">
+                <p> <strong id="recruitName"></strong>!.</p>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="page-footer">
+            <p>TRANSFORMERS RECRUITMENT PORTAL • CYBERTRON DIVISION</p>
+        </footer>
+    </div>
+
+    <script>
+        /**
+         * Character Page Script
+         * Displays personalized welcome message if user came from registration
+         */
+        document.addEventListener('DOMContentLoaded', () => {
+            // Check for stored recruit data
+            const recruitData = sessionStorage.getItem('recruitData');
+            
+            if (recruitData) {
+                const data = JSON.parse(recruitData);
+                const welcomeMessage = document.getElementById('welcomeMessage');
+                const recruitName = document.getElementById('recruitName');
+                
+                if (data.fullName && welcomeMessage && recruitName) {
+                    recruitName.textContent = data.fullName;
+                    welcomeMessage.style.display = 'block';
+                }
+                
+                // Clear the data after displaying (optional - uncomment to clear)
+                // sessionStorage.removeItem('recruitData');
+            }
+        });
+    </script>
+</body>
+</html>
